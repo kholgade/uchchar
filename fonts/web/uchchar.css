@@ -1,0 +1,145 @@
+/* Uchchar web fonts. SIL Open Font License 1.1, see OFL.txt. */
+
+@font-face {
+  font-family: "Uchchar";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("Uchchar-Regular.latin.woff2") format("woff2");
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2010-203A, U+20B9;
+}
+
+@font-face {
+  font-family: "Uchchar";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("Uchchar-Regular.devanagari.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+20F0, U+25CC, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Uchchar";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("Uchchar-Italic.latin.woff2") format("woff2");
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2010-203A, U+20B9;
+}
+
+@font-face {
+  font-family: "Uchchar";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("Uchchar-Italic.devanagari.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+20F0, U+25CC, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Uchchar";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("Uchchar-Bold.latin.woff2") format("woff2");
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2010-203A, U+20B9;
+}
+
+@font-face {
+  font-family: "Uchchar";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("Uchchar-Bold.devanagari.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+20F0, U+25CC, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Uchchar";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("Uchchar-BoldItalic.latin.woff2") format("woff2");
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2010-203A, U+20B9;
+}
+
+@font-face {
+  font-family: "Uchchar";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("Uchchar-BoldItalic.devanagari.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+20F0, U+25CC, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Uchchar Learner";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("UchcharLearner-Regular.latin.woff2") format("woff2");
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2010-203A, U+20B9;
+}
+
+@font-face {
+  font-family: "Uchchar Learner";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("Uchchar-Regular.devanagari.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+20F0, U+25CC, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Uchchar Learner";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("UchcharLearner-Italic.latin.woff2") format("woff2");
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2010-203A, U+20B9;
+}
+
+@font-face {
+  font-family: "Uchchar Learner";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("Uchchar-Italic.devanagari.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+20F0, U+25CC, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Uchchar Learner";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("UchcharLearner-Bold.latin.woff2") format("woff2");
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2010-203A, U+20B9;
+}
+
+@font-face {
+  font-family: "Uchchar Learner";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("Uchchar-Bold.devanagari.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+20F0, U+25CC, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Uchchar Learner";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("UchcharLearner-BoldItalic.latin.woff2") format("woff2");
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2010-203A, U+20B9;
+}
+
+@font-face {
+  font-family: "Uchchar Learner";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("Uchchar-BoldItalic.devanagari.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+20F0, U+25CC, U+A8E0-A8FF;
+}
