@@ -34,3 +34,19 @@ The same rules are present but off. Apps that support stylistic sets can turn th
 `index.html` also turns the typing into Devanagari. That is a small script in the page, not the font. It uses the [mini dictionary](dictionary.md) to settle words that spelling leaves open, and shows other readings below: `kal` can be कल or काल.
 
 It offers Marathi and Hindi spelling (पिंजरा) and Sanskrit spelling (पिञ्जरा).
+
+## Exact spelling on the typing page
+
+Select **Exact spelling** to enter the full written form without dictionary guesses.
+Include every written vowel, even a silent a. For example, use `laṛakā` for लड़का
+and `pāṭhaśālā` for पाठशाला. A consonant without a vowel takes a halant,
+so `aham` gives अहम् and `ahama` gives अहम.
+
+Use ch/chh for च/छ, r̥ for ऋ, ṛ for ड़, ṝ for ॠ, ḷ for ऌ, ḹ for ॡ,
+ŏ for ऑ and ĕ for ऍ. Use ṃ for ं, m̐ for ँ and an apostrophe for ऽ.
+Uchchar reserves ōṃ for ॐ to distinguish it from ओं (oṃ) and ओम् (om).
+Everyday typing still accepts kṛṣṇa for कृष्ण.
+
+The dictionary's pronunciation column can omit silent vowels. For conversion
+use the full spelling returned by `buildDictionary().words` in the `full` field.
+Run `node tests/roundtrip.js` to check the shared cases and all 6,000 entries.
