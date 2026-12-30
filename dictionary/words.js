@@ -308,3 +308,5 @@ const UCHCHAR_WORDS = {
 हारना झगड़ना फाड़ना सिलना पोंछना छिपना तौलना पकना चाहना चुकना थकना चिढ़ना रूठना शरमाना धकेलना सूँघना चिल्लाना खाँसना छींकना बस्ता
 `,
 };
+
+if (typeof module !== "undefined") module.exports = UCHCHAR_WORDS;
