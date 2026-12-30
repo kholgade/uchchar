@@ -50,3 +50,7 @@ Everyday typing still accepts kṛṣṇa for कृष्ण.
 The dictionary's pronunciation column can omit silent vowels. For conversion
 use the full spelling returned by `buildDictionary().words` in the `full` field.
 Run `node tests/roundtrip.js` to check the shared cases and all 6,000 entries.
+
+In Hindi everyday mode, use `ladka`, `paaThshaalaa` and `raamnagar` for
+लड़का, पाठशाला and रामनगर. In exact mode, `d~` and `d~h` also work for
+ड़ and ढ़. This keeps द (d), ड (ḍ) and ड़ (d~) distinct.

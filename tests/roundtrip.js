@@ -19,3 +19,6 @@ for (const lang of ["sa", "mr", "hi"]) {
   }
   console.log(lang, entries.length, "full spellings passed");
 }
+assert.equal(readText("lad~akā", "hi", true).text, "लड़का");
+const { dropSilent } = require("../dictionary/lookup");
+assert.equal(spell(dropSilent(splitWord("रामनगर")), true, "hi"), "rāmnagar");

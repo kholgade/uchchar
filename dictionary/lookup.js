@@ -19,17 +19,24 @@ const NASAL_OF = { "क": "ṅ", "ख": "ṅ", "ग": "ṅ", "घ": "ṅ", "च"
   "त": "n", "थ": "n", "द": "n", "ध": "n", "प": "m", "फ": "m", "ब": "m", "भ": "m" };
 
 // Split a word into letters: { cons, vowel, after }. A vowel of "" is a half letter.
+const compoundBreaks = new Map([["रामनगर", 2]]);
 function splitWord(word) {
   const parts = [];
   for (const m of word.normalize("NFC").matchAll(/([क-ह]़?)([्ा-ॄॅेैॉोौॢॣ]?)([ंःँ]?)|([अ-औॠॡॐऽ])([ंःँ]?)/gu)) {
     if (m[1]) parts.push({ cons: m[1], vowel: m[2] === "्" ? "" : m[2] ? VOWEL_SOUNDS[m[2]] : "a", silentable: !m[2] && !m[3], after: m[3] });
     else parts.push({ cons: "", vowel: VOWEL_SOUNDS[m[4]], after: m[5] });
   }
+  const boundary = compoundBreaks.get(word);
+  if (boundary) parts[boundary].startsComponent = true;
   return parts;
 }
 
 // Hindi and Marathi leave some written "a" sounds unspoken: बोलतो is bolto.
 function dropSilent(parts, middle = true) {
+  const boundary = middle && parts.findIndex(p => p.startsComponent);
+  if (boundary > 0) {
+    return [...dropSilent(parts.slice(0, boundary)), ...dropSilent(parts.slice(boundary))];
+  }
   const out = parts.map((p) => ({ ...p })), last = out.length - 1;
   const spoken = (i) => out[i] && out[i].vowel !== "";
   if (last > 0 && out[last].silentable && spoken(last - 1)) out[last].vowel = "";
@@ -140,6 +147,13 @@ const CAPITALS = { T: "ṭ", D: "ḍ", N: "ṇ", L: "ḻ", A: "ā", I: "ī", U: 
 const HALANT = "\u094D";
 
 // Well-known words whose usual spelling does not show the exact sounds. To be reviewed.
+// Hindi pronunciations where a written a disappears across a word boundary.
+const HINDI_WORDS = new Map([
+  ["paathshaalaa", "पाठशाला"],
+  ["ramnagar", "रामनगर"],
+  ["raamnagar", "रामनगर"],
+]);
+
 const WORDS = {};
 for (const line of `
 वैदिक vedic vedik vdic
@@ -298,6 +312,8 @@ let typingDictionary;
 
 function readWord(word, lang) {
   const [, before, core, after] = word.match(/^([("“‘]*)(.*?)([.,;:!?)"”’]*)$/su);
+  const knownHindi = lang === "hi" && HINDI_WORDS.get(core.toLowerCase());
+  if (knownHindi) return { text: before + knownHindi + after, others: [] };
   const dots = lang !== "sa"; // Marathi and Hindi write पिंजरा, Sanskrit पिञ्जरा
   let byRules = wordToDevanagari(word, dots);
   if (lang === "hi") byRules = byRules.replace(/फ/g, /f/i.test(core) ? "फ़" : "फ").replace(/झ/g, /z/i.test(core) ? "ज़" : "झ");
@@ -322,7 +338,10 @@ function readText(input, lang, exact = false) {
 
 
 // A consonant without a following vowel is explicitly dead in full spelling.
-const exactTokens = new Map();
+const exactTokens = new Map([
+  ["d~", { consonant: "ड़" }],
+  ["d~h", { consonant: "ढ़" }],
+]);
 for (const [letter, sound] of Object.entries(EXACT_LETTERS)) {
   exactTokens.set(sound, { consonant: letter });
 }
